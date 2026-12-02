@@ -1,41 +1,39 @@
 import TitleCard from './TitleCard.jsx'
+import Tilt from './Tilt.jsx'
 import { useLightbox } from './Lightbox.jsx'
-import GLImage from './GLImage.jsx'
 import { mediaKits } from '../data.js'
-import { linkProps } from '../router.js'
 
 export default function MediaKits() {
   const open = useLightbox()
   return (
-    <section className="kits" data-guide="kits">
-      <TitleCard index="03" title={mediaKits.title} variant="pill" />
+    <section className="kits">
+      <TitleCard index="03" title={mediaKits.title} />
       <div className="kits__pin dark">
         <div className="wrap kits__head">
           <p data-reveal>{mediaKits.text}</p>
-          <div className="kits__actions">
-            <span className="kits__hint" aria-hidden="true">role →</span>
-            <a className="btn btn--pink" {...linkProps('/projeto/midia-kits')}>
-              Ver todos
-            </a>
-          </div>
+          <span className="kits__hint" aria-hidden="true">role →</span>
         </div>
         <div className="kits__viewport">
           <div className="kits__track">
             {mediaKits.items.map((k, i) => (
-              <button
+              <Tilt
+                as="button"
                 key={k.name}
                 className="kit"
+                max={12}
                 data-cursor="abrir"
                 onClick={() => open(k.images.map((src, j) => ({ src, title: `Mídia kit — ${k.name}` })), 0)}
                 aria-label={`Abrir mídia kit ${k.name}`}
               >
-                <GLImage className="kit__img" src={k.images[0]} posY={0} coverflow />
+                <div className="kit__img">
+                  <img src={k.images[0]} alt="" loading="lazy" />
+                  {k.images.length > 1 && <span className="kit__more">+{k.images.length - 1}</span>}
+                </div>
                 <div className="kit__meta">
                   <span>{String(i + 1).padStart(2, '0')}</span>
                   <strong>{k.name}</strong>
-                  {k.images.length > 1 && <span className="kit__more">+{k.images.length - 1} páginas</span>}
                 </div>
-              </button>
+              </Tilt>
             ))}
           </div>
         </div>

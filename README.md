@@ -9,26 +9,19 @@ rosa entre as seções e o selo **“GRAPHICS BY DAPHNE BINDER • SINCE 2015”
 
 ## O que tem
 
-- **Palco WebGL único** (`src/gl/`): um canvas fixo sobre a página, desenhado no mesmo quadro da rolagem
-  (ticker do GSAP, logo depois do Lenis), com câmera em que 1 unidade = 1 pixel. As imagens do DOM marcadas com
-  `<GLImage>` são espelhadas nele com shader: dobram com a velocidade da rolagem, entram com uma revelação de borda
-  ondulada e reagem ao mouse (zoom, "bolha", separação de cor). O `<img>` continua no DOM (layout, acessibilidade e
-  reserva sem WebGL).
-- **O Totoro como guia** (`src/gl/Guide.jsx`): no hero ele fica na frente do selo da Daphne, cercado de adesivos 3D
-  "fofinhos" (estrela, coração, brilho — `src/three/Puffy.jsx`). Ao rolar, ele pula de seção em seção: espia do canto,
-  senta ao lado do carrossel, acena dentro do selo do contato e fala num balão. Clique nele para ele pular.
-  Cada seção diz como ele age com `data-guide="nome"`; um `[data-guide-spot]` dentro dela é onde ele senta.
-- **Tela de carregamento ao vivo** (no lugar do vídeo de 2–6 MB): selo girando, Totoro quicando e contador; sobe como
-  cortina e o Totoro 3D cai no selo do hero. O vídeo da intro continua no botão ▶ da navegação (e em `/?intro`).
-- **Índice de trabalhos** com prévia em WebGL que segue o mouse (miniaturas no celular).
-- **Páginas de estudo de caso** (`/projeto/<slug>`): capa, ficha técnica, texto, galeria e "próximo projeto".
-  Ao clicar num card, a imagem dele "voa" até a capa da página nova; sem imagem, uma cortina rosa com o Totoro cobre a troca.
-- **Divisores em três variações** (`TitleCard`): título correndo na horizontal, número gigante vazado e pílula que se abre.
-- **Elementos gráficos** (`src/components/Deco.jsx`): brilhos, estrelas, corações, flores, rabiscos, setas desenhadas à mão
-  e adesivos em pílula, com parallax (`data-speed`) e giro (`deco--spin`). Granulação de filme por cima de tudo.
-- **Twitch Graphics**: carrossel 3D arrastável; os boards ondulam e separam as cores ao girar.
-- **Mídia Kits**: coverflow fixado durante a rolagem, agora girando no WebGL. **UI/UX**: celulares 3D.
-- Respeita "reduzir movimento" (sem carga animada, sem curvas nem pulos) e funciona sem WebGL (versões vetoriais/CSS).
+- **Vídeo de introdução** (10 s), renderizado a partir de uma cena 3D: partículas formam o selo, a câmera voa por
+  um túnel com os trabalhos, o selo gira até a frente, o Totoro 3D salta para dentro dele e o nome aparece. Versões horizontal (desktop) e vertical (celular/Reels).
+  Toca uma vez por sessão, dá para pular e respeita “reduzir movimento”.
+- **Hero 3D**: o Totoro em 3D (modelado em código, `src/three/Totoro3D.jsx`) na frente do selo da Daphne em
+  forma de medalha, como no logo dela. Ele acompanha o mouse, respira, pisca e mexe as orelhas; em volta, um anel
+  com as áreas de atuação e trabalhos flutuando.
+  Atrás do título, o selo gigante em tom sobre tom, como na capa do PDF.
+- **Twitch Graphics**: carrossel 3D arrastável com os 7 boards (clique para ampliar).
+- **Identidade Visual**: cards com inclinação 3D (iHeal, Artificers).
+- **Mídia Kits**: galeria horizontal em “coverflow” 3D, fixada durante o scroll (no celular, rolagem lateral com o dedo).
+- **Manu Vieira**: social media e assessoria 2021–2023.
+- **UI/UX**: celulares 3D com as telas do Rastro e do Si.Go, mais o LockOn.
+- Scroll suave (Lenis), animações (GSAP), lightbox, cursor personalizado e layout responsivo.
 
 ## Rodar localmente
 
@@ -37,7 +30,7 @@ npm install
 npm run dev
 ```
 
-- `/?nointro` abre o site sem a tela de carregamento; `/?intro` toca o vídeo da intro.
+- `/?nointro` abre o site sem a intro; `/?intro` força a intro.
 - `/film.html` (só em dev) mostra a cena do filme de introdução tocando ao vivo.
 
 ## Deploy na Vercel
@@ -48,9 +41,7 @@ npm run dev
 
 ## Editar conteúdo
 
-- **Textos, links e trabalhos**: `src/data.js` (tudo em um arquivo só). As páginas de projeto (`projects`) são
-  montadas desse conteúdo; para enriquecer um estudo de caso, acrescente parágrafos em `text`, itens em `scope`
-  ou imagens em `gallery`. As falas do Totoro ficam em `guideLines`.
+- **Textos, links e trabalhos**: `src/data.js` (tudo em um arquivo só).
 - **Imagens dos trabalhos**: `public/work/` (WebP recortados do PDF; para trocar, mantenha o mesmo nome ou
   atualize o caminho em `src/data.js`).
 - **Cores e tipografia**: variáveis no topo de `src/styles.css`.
@@ -77,11 +68,8 @@ compartilhamento). Use `-- --preview` para gerar só alguns quadros de conferên
 src/
   App.jsx            scroll suave + animações de scroll
   data.js            todo o conteúdo
-  router.js          rotas (/projeto/<slug>) e transições entre páginas
-  gl/                palco WebGL único: imagens com shader, prévia do índice, Totoro guia
-  components/        seções (Hero, About, WorkIndex, Twitch, Identity, MediaKits, Manu, UIUX, Contact,
-                     ProjectPage, Loader, Deco…)
-  three/             peças 3D (selo, Totoro, adesivos puffy, carrossel, celulares)
+  components/        seções (Hero, About, Twitch, Identity, MediaKits, Manu, UIUX, Contact…)
+  three/             cenas 3D (selo do Totoro, hero, carrossel, celulares)
   film/              cena do vídeo de introdução
 scripts/render-intro.mjs   renderiza o vídeo quadro a quadro
 ```

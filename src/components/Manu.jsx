@@ -1,37 +1,25 @@
 import TitleCard from './TitleCard.jsx'
-import { useRef } from 'react'
-import GLImage from './GLImage.jsx'
-import { Sticker, Arrow } from './Deco.jsx'
+import Tilt from './Tilt.jsx'
+import { useLightbox } from './Lightbox.jsx'
 import { manu } from '../data.js'
-import { go, fromEl } from '../router.js'
 
 export default function Manu() {
-  const cover = useRef()
+  const open = useLightbox()
   return (
-    <section className="manu" data-guide="manu">
-      <TitleCard index="04" title={manu.title} years={manu.years} variant="split" reverse />
+    <section className="manu">
+      <TitleCard index="04" title={manu.title} years={manu.years} />
       <div className="dark section">
         <div className="wrap manu__grid">
-          <div className="manu__coverwrap">
-            <GLImage
-              ref={cover}
-              as="button"
-              className="manu__cover"
-              src={manu.cover}
-              alt="Colagem de posts de social media para Manu Vieira"
-              parallax
-              data-cursor="ver"
-              onClick={() => go('/projeto/manu-vieira', fromEl(cover.current, manu.cover))}
-              aria-label="Ver projeto de social media para Manu Vieira"
-            />
-            <Sticker tone="pink" rot={-7} className="manu__sticker">
-              ✦ 2021 — 2023
-            </Sticker>
-            <p className="manu__hint" aria-hidden="true">
-              <Arrow className="manu__hint-arrow" flip />
-              <span>ver o projeto</span>
-            </p>
-          </div>
+          <Tilt
+            as="button"
+            className="manu__cover"
+            max={6}
+            data-cursor="abrir"
+            onClick={() => open([{ src: manu.cover, title: 'Social media — Manu Vieira' }, { src: manu.logos, title: 'Projetos e identidades — Manu Vieira' }])}
+            aria-label="Ampliar trabalho de social media para Manu Vieira"
+          >
+            <img src={manu.cover} alt="Colagem de posts de social media para Manu Vieira" loading="lazy" data-parallax />
+          </Tilt>
           <div className="manu__text">
             <p className="eyebrow" data-reveal>{manu.role}</p>
             <p className="manu__intro" data-reveal>{manu.intro}</p>
