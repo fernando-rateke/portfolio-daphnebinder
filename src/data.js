@@ -93,6 +93,8 @@ export const manu = {
   years: '2021 — 2023',
   role: 'Social media & assessoria',
   cover: w('manu-cover'),
+  // posts recortados da colagem (para o mural em espiral)
+  posts: Array.from({ length: 17 }, (_, i) => `/work/manu-posts/post-${String(i + 1).padStart(2, '0')}.webp`),
   logos: w('manu-logos'),
   intro: 'Além da produção de posts diária, dentre minhas responsabilidades como assessora também estavam:',
   list: [

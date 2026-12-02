@@ -2185,3 +2185,33 @@ html:not(.is-locked) .hero__hint {
   padding: 0.5em 1.1em 0.35em;
   pointer-events: none;
 }
+
+/* ---------- mural da Manu ---------- */
+.mural {
+  position: relative;
+  margin-top: clamp(64px, 9vw, 120px);
+  height: clamp(520px, 86vh, 820px);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.mural:active {
+  cursor: grabbing;
+}
+.mural__head {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.mural__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 800;
+  color: var(--pink);
+}
+.mural__canvas {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
