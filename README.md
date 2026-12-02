@@ -23,6 +23,22 @@ rosa entre as seções e o selo **“GRAPHICS BY DAPHNE BINDER • SINCE 2015”
 - **UI/UX**: celulares 3D com as telas do Rastro e do Si.Go, mais o LockOn.
 - Scroll suave (Lenis), animações (GSAP), lightbox, cursor personalizado e layout responsivo.
 
+## Novidades (fase 1, PC)
+
+- **Holograma**: no hero, a câmera é uma "janela" (perspectiva fora do eixo, `src/three/windowCamera.js`) que segue
+  o mouse — e o giroscópio no celular (`src/fx/tilt.js`). O plano da tela fica parado, então o que está na frente
+  dele parece sair do monitor. Os cards ganham um brilho holográfico (`.holo`) que anda junto.
+- **O Totoro sai do selo**: o selo é vazado e tem um túnel rosa "dentro da tela". O Totoro espia, passa a perna
+  pela borda, pula para fora da tela e cai em cima do nome. Clique nele: pula no colchão. Clique no selo: ele volta.
+- **Nome inflável**: "Daphne Binder" em letras 3D da Baloo 2 (`src/three/HoloTitle.jsx`, fonte convertida por
+  `scripts/make-font.mjs`). O cursor empurra, elas balançam e voltam; clique numa letra e ela pula.
+- **Chuva de emotes** na seção da Twitch (`src/three/EmoteRain.jsx`): caem, empilham, o mouse empurra, clique e pulam.
+- **Cartela de adesivos** no contato (`src/components/Stickers.jsx`): arraste e cole em qualquer lugar; ficam salvos
+  no navegador. Duplo clique remove.
+- **E-mail que vira aviãozinho**: copia o e-mail, voa e abre o app de e-mail.
+- **Sons** (botão na navegação, desligados por padrão) — sintetizados, sem arquivos (`src/fx/sound.js`).
+- **Segredos**: digite `totoro` em qualquer lugar da página. E a `404.html` tem o Totoro dormindo.
+
 ## Rodar localmente
 
 ```bash

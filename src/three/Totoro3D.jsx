@@ -71,12 +71,19 @@ function onBelly(x, y, lift = 0) {
   return { pos: [x, y, z + lift], rot: alignTo(n) }
 }
 
-export default function Totoro3D({ getT, follow = true, ...props }) {
+/**
+ * @param getT  opcional: (state) => tempo (render determinístico do filme)
+ * @param getLook opcional: (state) => [x, y] em -1..1 para onde ele olha (padrão: ponteiro)
+ * @param ctrl  opcional: ref { wave: 0..1, happy: 0..1 } para poses (aceno, alegria)
+ */
+export default function Totoro3D({ getT, getLook, ctrl, follow = true, onMaterials, ...props }) {
   const curve = useMemo(profileCurve, [])
   const root = useRef()
   const body = useRef()
   const ears = useRef([])
   const eyes = useRef([])
+  const arms = useRef([])
+  const feet = useRef([])
 
   const m = useMemo(
     () => ({
@@ -91,6 +98,9 @@ export default function Totoro3D({ getT, follow = true, ...props }) {
     }),
     [],
   )
+
+  // dá acesso aos materiais (ex.: ligar/desligar a máscara do selo)
+  useMemo(() => onMaterials?.(Object.values(m)), [m, onMaterials])
 
   const geo = useMemo(() => {
     const lathe = new THREE.LatheGeometry(curve.getSpacedPoints(64), 96)
@@ -140,8 +150,9 @@ export default function Totoro3D({ getT, follow = true, ...props }) {
     }
     // segue o ponteiro
     if (root.current) {
-      const ty = follow ? state.pointer.x * 0.55 : Math.sin(t * 0.6) * 0.3
-      const tx = follow ? -state.pointer.y * 0.18 : 0
+      const [lx, ly] = getLook ? getLook(state) : [state.pointer.x, state.pointer.y]
+      const ty = follow ? lx * 0.55 : Math.sin(t * 0.6) * 0.3
+      const tx = follow ? -ly * 0.18 : 0
       if (getT) root.current.rotation.set(tx, ty, 0)
       else {
         const k = Math.min(1, dt * 3.5)
@@ -152,8 +163,24 @@ export default function Totoro3D({ getT, follow = true, ...props }) {
     // orelhas mexem de vez em quando
     const twitch = Math.max(0, Math.sin(t * 3.3)) ** 24 * 0.25
     ears.current.forEach((e, i) => e && (e.rotation.z = (i ? -1 : 1) * (0.12 + (i ? twitch : twitch * 0.6))))
-    // piscar
-    const blink = t % 4.2 > 4.05 ? 0.12 : 1
+    // aceno (braço direito) e alegria (os dois braços sobem um pouco)
+    const c = ctrl?.current
+    const wave = c?.wave ?? 0
+    const happy = c?.happy ?? 0
+    arms.current.forEach((a, i) => {
+      if (!a) return
+      const s = i ? 1 : -1
+      const w = i ? wave * (2.3 + Math.sin(t * 11) * 0.35) : 0
+      a.rotation.z = s * (w + happy * (0.5 + Math.sin(t * 14 + i) * 0.12))
+    })
+    // pezinho levantado (para "passar a perna" por cima da borda do selo)
+    const foot = c?.foot ?? 0
+    if (feet.current[1]) {
+      feet.current[1].position.y = -1.22 + foot * 0.55
+      feet.current[1].position.z = 0.42 + foot * 0.25
+    }
+    // piscar (fecha os olhos de alegria)
+    const blink = happy > 0.5 ? 0.25 : t % 4.2 > 4.05 ? 0.12 : 1
     eyes.current.forEach((e) => e && (e.scale.y = blink))
   })
 
@@ -218,14 +245,17 @@ export default function Totoro3D({ getT, follow = true, ...props }) {
             }),
           )}
           {/* bracinhos */}
-          {[-1, 1].map((s) => (
-            <mesh key={s} material={m.body} position={[s * 1.12, -0.3, 0.12]} rotation={[0.2, 0, s * 0.35]} scale={[0.26, 0.48, 0.24]}>
-              <sphereGeometry args={[1, 24, 24]} />
-            </mesh>
+          {[-1, 1].map((s, i) => (
+            // pivô no ombro, para poder acenar
+            <group key={s} position={[s * 1.0, 0.08, 0.12]} ref={(el) => (arms.current[i] = el)}>
+              <mesh material={m.body} position={[s * 0.12, -0.38, 0]} rotation={[0.2, 0, s * 0.35]} scale={[0.26, 0.48, 0.24]}>
+                <sphereGeometry args={[1, 24, 24]} />
+              </mesh>
+            </group>
           ))}
           {/* pezinhos */}
-          {[-1, 1].map((s) => (
-            <mesh key={s} material={m.body} position={[s * 0.5, -1.22, 0.42]} scale={[0.3, 0.15, 0.32]}>
+          {[-1, 1].map((s, i) => (
+            <mesh key={s} ref={(el) => (feet.current[i] = el)} material={m.body} position={[s * 0.5, -1.22, 0.42]} scale={[0.3, 0.15, 0.32]}>
               <sphereGeometry args={[1, 24, 16]} />
             </mesh>
           ))}

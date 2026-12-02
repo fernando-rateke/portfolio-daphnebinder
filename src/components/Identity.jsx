@@ -27,6 +27,7 @@ export default function Identity() {
                 </ul>
               </div>
               <div className="idcard__shine" />
+              <span className="holo" />
             </Tilt>
           ))}
         </div>

@@ -19,6 +19,7 @@ export default function Manu() {
             aria-label="Ampliar trabalho de social media para Manu Vieira"
           >
             <img src={manu.cover} alt="Colagem de posts de social media para Manu Vieira" loading="lazy" data-parallax />
+            <span className="holo" />
           </Tilt>
           <div className="manu__text">
             <p className="eyebrow" data-reveal>{manu.role}</p>

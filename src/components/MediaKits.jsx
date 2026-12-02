@@ -28,6 +28,7 @@ export default function MediaKits() {
                 <div className="kit__img">
                   <img src={k.images[0]} alt="" loading="lazy" />
                   {k.images.length > 1 && <span className="kit__more">+{k.images.length - 1}</span>}
+                  <span className="holo" />
                 </div>
                 <div className="kit__meta">
                   <span>{String(i + 1).padStart(2, '0')}</span>
