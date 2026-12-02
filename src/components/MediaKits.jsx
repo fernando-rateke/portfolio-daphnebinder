@@ -75,8 +75,9 @@ export default function MediaKits() {
                 <div className="kit__img">
                   <img src={k.images[0]} alt="" loading="lazy" />
                   {k.images.length > 1 && <span className="kit__more">+{k.images.length - 1}</span>}
-                  <span className="holo" />
                 </div>
+                {/* o streamer (ou o logo) "descola" do card e sai da moldura */}
+                {k.pop && <img className="kit__pop" src={k.pop} alt="" loading="lazy" aria-hidden="true" />}
                 <div className="kit__meta">
                   <span>{String(i + 1).padStart(2, '0')}</span>
                   <strong>{k.name}</strong>

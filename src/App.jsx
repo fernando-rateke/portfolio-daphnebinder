@@ -16,7 +16,6 @@ import UIUX from './components/UIUX.jsx'
 import Contact from './components/Contact.jsx'
 import Cursor from './components/Cursor.jsx'
 import { LightboxProvider } from './components/Lightbox.jsx'
-import { StickerProvider } from './components/Stickers.jsx'
 import { startInkTrail } from './fx/ink.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -229,7 +228,6 @@ export default function App() {
 
   return (
     <LightboxProvider>
-      <StickerProvider>
       {cover && <Cover onEnter={() => setCover(false)} />}
       {video && <Intro onDone={() => setVideo(false)} />}
       <Cursor />
@@ -246,7 +244,6 @@ export default function App() {
         <Marquee items={['Vamos conversar', 'daphne.binder@live.com', 'Since 2015']} tone="pink" reverse />
         <Contact />
       </main>
-      </StickerProvider>
     </LightboxProvider>
   )
 }

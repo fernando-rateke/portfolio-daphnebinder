@@ -7,7 +7,6 @@ import { twitch, contact } from '../data.js'
 import Totoro from './Totoro.jsx'
 
 const CarouselScene = lazy(() => import('../three/CarouselScene.jsx'))
-const EmoteRain = lazy(() => import('../three/EmoteRain.jsx'))
 
 export default function Twitch() {
   const open = useLightbox()
@@ -49,7 +48,6 @@ export default function Twitch() {
     }
     setFollowing(true)
     alerts.current?.push({ kind: 'follow', who: 'você' })
-    window.dispatchEvent(new Event('emote-burst'))
   }
 
   return (
@@ -103,14 +101,6 @@ export default function Twitch() {
           Mais trabalhos em{' '}
           <a href={contact.behance} target="_blank" rel="noreferrer">behance.net/daphnebinder</a>
         </p>
-        {/* chuva de emotes: caem quando a seção aparece e empilham aqui embaixo */}
-        <LazyCanvas
-          className="twitch__emotes"
-          orthographic
-          camera={{ zoom: 1, position: [0, 0, 500], near: 0.1, far: 2000 }}
-        >
-          <EmoteRain />
-        </LazyCanvas>
       </div>
     </section>
   )

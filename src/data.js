@@ -79,12 +79,13 @@ export const mediaKits = {
   title: 'Mídia Kits',
   text: 'Mídia kits para criadores de conteúdo e marcas: números, audiência e personalidade, organizados para fechar parcerias.',
   items: [
-    { name: 'Boi Selvagem', images: [w('midia-01')] },
-    { name: 'Hunt3ss', images: [w('midia-02'), w('midia-03'), w('midia-04')] },
+    // `pop`: recorte (fundo removido) que "sai" do card ao passar o mouse
+    { name: 'Boi Selvagem', images: [w('midia-01')], pop: '/work/cutouts/midia-01.webp' },
+    { name: 'Hunt3ss', images: [w('midia-02'), w('midia-03'), w('midia-04')], pop: '/work/cutouts/midia-02.webp' },
     { name: 'Itoka', images: [w('midia-05')] },
-    { name: 'Nordlys', images: [w('midia-06')] },
+    { name: 'Nordlys', images: [w('midia-06')], pop: '/work/cutouts/midia-06.webp' },
     { name: 'Orochinho', images: [w('midia-07')] },
-    { name: 'Tom Toledo', images: [w('midia-08'), w('midia-09'), w('midia-10')] },
+    { name: 'Tom Toledo', images: [w('midia-08'), w('midia-09'), w('midia-10')], pop: '/work/cutouts/midia-08.webp' },
   ],
 }
 

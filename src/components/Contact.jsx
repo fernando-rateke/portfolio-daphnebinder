@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import Badge from './Badge.jsx'
 import Totoro from './Totoro.jsx'
-import { StickerSheet } from './Stickers.jsx'
 import { contact } from '../data.js'
 import { sound } from '../fx/sound.js'
 
@@ -86,7 +85,6 @@ export default function Contact() {
             <a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </li>
         </ul>
-        <StickerSheet />
       </div>
       <footer className="footer wrap">
         <span>© {new Date().getFullYear()} Daphne Binder</span>
