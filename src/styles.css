@@ -2025,3 +2025,146 @@ html:not(.is-locked) .hero__hint {
   opacity: 0.3;
   cursor: default;
 }
+
+/* ---------- identidade: impressão 3D (Artificers) e brandbook (iHeal) ---------- */
+.idcard__logo {
+  position: relative;
+  overflow: hidden;
+}
+.idcard__canvas {
+  position: absolute;
+  inset: 0;
+}
+.idcard__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+.brandbook {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.brandbook__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bb-line,
+.bb-axis,
+.bb-circle,
+.bb-dim line {
+  fill: none;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+}
+.bb-line {
+  stroke: rgba(31, 184, 154, 0.18);
+  stroke-width: 0.3;
+}
+.bb-axis {
+  stroke: rgba(243, 155, 233, 0.55);
+  stroke-width: 0.35;
+  stroke-dasharray: 2 2 !important;
+  stroke-dashoffset: 0 !important;
+  opacity: 0;
+}
+.bb-circle {
+  stroke: rgba(31, 184, 154, 0.75);
+  stroke-width: 0.45;
+}
+.bb-dim line {
+  stroke: var(--pink);
+  stroke-width: 0.4;
+}
+.bb-dim text,
+.bb-label {
+  fill: var(--pink);
+  font-family: var(--font);
+  font-size: 4.4px;
+  font-weight: 700;
+  text-anchor: middle;
+  opacity: 0;
+}
+.bb-label {
+  text-anchor: start;
+  fill: var(--muted);
+  letter-spacing: 0.1em;
+  font-size: 3.4px;
+}
+.bb-label--r {
+  text-anchor: end;
+}
+.brandbook__logo {
+  position: relative;
+  max-height: 60% !important;
+  max-width: 50% !important;
+  opacity: 0;
+  transform: scale(0.85);
+  filter: grayscale(1) brightness(1.6);
+}
+.brandbook.is-in .bb-line {
+  animation: bbDraw 0.9s var(--d, 0s) var(--ease) forwards, bbFade 1.2s 2.8s forwards;
+}
+.brandbook.is-in .bb-circle {
+  animation: bbDraw 1.1s var(--d, 0s) var(--ease) forwards, bbFadeSoft 1.2s 3s forwards;
+}
+.brandbook.is-in .bb-dim line {
+  animation: bbDraw 0.8s 1.5s var(--ease) forwards, bbFadeSoft 1.2s 3s forwards;
+}
+.brandbook.is-in .bb-axis {
+  animation: bbShow 0.6s 0.7s forwards, bbFadeSoft 1.2s 3s forwards;
+}
+.brandbook.is-in .bb-dim text,
+.brandbook.is-in .bb-label {
+  animation: bbShow 0.6s 1.7s forwards;
+}
+.brandbook.is-in .brandbook__logo {
+  animation: bbLogo 1.6s 1.6s var(--ease) forwards;
+}
+@keyframes bbDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bbFade {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes bbFadeSoft {
+  to {
+    opacity: 0.5;
+  }
+}
+@keyframes bbShow {
+  to {
+    opacity: 1;
+  }
+}
+/* o logo entra em cinza (desenho técnico) e ganha a cor da marca */
+@keyframes bbLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: grayscale(1) brightness(1.6);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+    filter: grayscale(1) brightness(1.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: grayscale(0) brightness(1) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+  }
+}
