@@ -11,6 +11,7 @@ const PhonesScene = lazy(() => import('../three/PhonesScene.jsx'))
 export default function UIUX() {
   const open = useLightbox()
   const [active, setActive] = useState(uiux.projects[0].id)
+  const [focus, setFocus] = useState(null)
   const p = uiux.projects.find((x) => x.id === active)
 
   // pré-carrega as telas dos outros projetos
@@ -51,9 +52,14 @@ export default function UIUX() {
           </div>
           <div className="uiux__visual">
             {p.screens ? (
+              <>
               <LazyCanvas className="uiux__canvas" camera={{ position: [0, 0, 5.6], fov: 40 }}>
-                <PhonesScene screens={p.screens} projectId={p.id} onOpen={(i) => open(gallery, i)} />
+                <PhonesScene screens={p.screens} projectId={p.id} onFocus={(f, sc) => setFocus(f === null ? null : sc)} />
               </LazyCanvas>
+              <p className="uiux__hint" aria-live="polite">
+                {focus === null ? 'toque num celular para navegar no protótipo ✦' : `tela ${focus + 1} de ${p.screens.length} · toque na tela para avançar · clique fora para voltar`}
+              </p>
+              </>
             ) : (
               <Tilt as="button" className="uiux__image" max={8} onClick={() => open(gallery, 0)} data-cursor="abrir" aria-label={`Ampliar ${p.name}`}>
                 <img src={p.image} alt={`Telas do ${p.name}: app mobile e dashboard web`} />
