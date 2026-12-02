@@ -103,7 +103,7 @@ export default function HeroScene({ heroRef }) {
   const ctrl = useRef({ wave: 0, happy: 0, foot: 0 })
   const totoMats = useRef([])
   const world = useRef({ W: 1, H: 1, C: new THREE.Vector3(), u: 1, lines: [], mouseInside: false, mobile: false })
-  const seq = useRef({ phase: 'wait', t: 0, pos: new THREE.Vector3(), scale: 0.5, spin: 0, sq: 0, masked: true, from: null, giant: 0, landX: 0 })
+  const seq = useRef({ phase: 'wait', t: 0, pos: new THREE.Vector3(), scale: 0.5, spin: 0, sq: 0, masked: true, from: null, giant: 0, landX: 0, look: null, hello: false })
 
   // máscara do selo nos materiais do Totoro enquanto ele está "lá dentro"
   const setMasked = (on) => {
@@ -205,12 +205,45 @@ export default function HeroScene({ heroRef }) {
     let lean = 0
 
     switch (S.phase) {
-      case 'wait':
-        S.pos.copy(insidePos)
-        S.scale = insideScale
-        setMasked(true)
-        if (started) go(rm ? 'sit' : 'inside')
+      case 'wait': {
+        // ele já estava aqui: sentado no nome, distraído, olhando para o selo
+        if (!api?.ready()) {
+          S.pos.copy(insidePos)
+          S.scale = insideScale
+          setMasked(true)
+          break
+        }
+        if (S.masked) setMasked(false)
+        const L = landPoint()
+        S.pos.copy(L)
+        S.scale = landScale
+        S.spin = 0.85
+        S.look = [1.1, 0.35]
+        if (started) go(rm ? 'sit' : 'chill')
         break
+      }
+      case 'chill': {
+        // vira devagar, percebe a visita ("hm?"), dá um tchauzinho e fica
+        const L = landPoint()
+        S.pos.set(L.x, L.y + api.sinkAt(L.x), L.z)
+        S.scale = landScale
+        const turn = easeInOut(THREE.MathUtils.clamp((S.t - 0.9) / 1.1, 0, 1))
+        S.spin = 0.85 * (1 - turn)
+        S.look = [1.1 * (1 - turn), 0.35 * (1 - turn)]
+        if (S.t > 1.75 && !S.hello) {
+          S.hello = true
+          S.sq = 0.12
+          sound.hm()
+          setTimeout(() => sound.hello(), 450)
+        }
+        ctrl.current.wave = S.t > 2.1 && S.t < 3.9 ? 1 : 0
+        if (S.t > 4.3) {
+          S.look = null
+          ctrl.current.wave = 0
+          go('sit')
+        }
+        break
+      }
       case 'inside': {
         S.pos.copy(insidePos)
         S.pos.y += Math.sin(state.clock.elapsedTime * 3) * 0.04 * u
@@ -307,6 +340,7 @@ export default function HeroScene({ heroRef }) {
     // achatar/esticar volta ao normal
     if (S.phase !== 'crouch' && S.phase !== 'jump' && S.phase !== 'return') S.sq += (0 - S.sq) * Math.min(1, dt * 7)
     ctrl.current.happy += (0 - ctrl.current.happy) * Math.min(1, dt * 0.9)
+    if (S.phase !== 'chill' && !(S.giant > 0)) ctrl.current.wave = 0
     ctrl.current.foot = foot
 
     // segredo: Totoro gigante por alguns segundos
@@ -331,7 +365,11 @@ export default function HeroScene({ heroRef }) {
     }
   })
 
-  const getLook = (state) => (tilt.source === 'gyro' ? [tilt.x, tilt.y] : [state.pointer.x, state.pointer.y])
+  const getLook = (state) => {
+    const L = seq.current.look
+    const p = tilt.source === 'gyro' ? [tilt.x, tilt.y] : [state.pointer.x, state.pointer.y]
+    return L ? [L[0] + p[0] * 0.15, L[1] + p[1] * 0.15] : p
+  }
   const getRects = () => world.current
   const mobile = typeof window !== 'undefined' && window.innerWidth < 820
 
@@ -362,7 +400,7 @@ export default function HeroScene({ heroRef }) {
         ))}
       </group>
       <Suspense fallback={null}>
-        <HoloTitle api={titleApi} getRects={getRects} start={() => !document.documentElement.classList.contains('is-locked')} material={mats.letters} />
+        <HoloTitle api={titleApi} getRects={getRects} instant start={() => true} material={mats.letters} />
       </Suspense>
       <group
         ref={toto}

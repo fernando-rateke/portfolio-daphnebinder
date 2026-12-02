@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Intro from './components/Intro.jsx'
+import Cover from './components/Cover.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -21,13 +22,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function shouldPlayIntro() {
-  if (reducedMotion()) return false
+/** Capa de entrada (com/sem som): uma vez por sessão. ?nointro pula; ?cover força. */
+function shouldShowCover() {
   const q = new URLSearchParams(location.search)
-  if (q.has('intro')) return true
+  if (q.has('cover')) return true
   if (q.has('nointro')) return false
   try {
-    return !sessionStorage.getItem('intro-seen')
+    return !sessionStorage.getItem('entered')
   } catch {
     return true
   }
@@ -44,7 +45,10 @@ function splitWords(el) {
 }
 
 export default function App() {
-  const [intro, setIntro] = useState(shouldPlayIntro)
+  const [cover, setCover] = useState(shouldShowCover)
+  // o vídeo antigo da intro continua no botão ▶ da navegação (e em /?intro)
+  const [video, setVideo] = useState(() => new URLSearchParams(location.search).has('intro'))
+  const intro = cover || video
 
   // Smooth scroll (Lenis) + ScrollTrigger
   useEffect(() => {
@@ -76,8 +80,8 @@ export default function App() {
       const rm = reducedMotion()
 
       // entrada do hero
-      gsap.from('[data-hero]', { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.1, delay: 0.15 })
-      gsap.from('.hero__title span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.1 })
+      // entrada calma: só um respiro, o Totoro é quem "recebe" a visita
+      gsap.from('[data-hero]', { y: 16, opacity: 0, duration: 1.4, ease: 'power2.out', stagger: 0.12, delay: 0.5 })
 
       if (rm) return
 
@@ -185,13 +189,14 @@ export default function App() {
   const replay = () => {
     window.scrollTo(0, 0)
     window.__lenis?.scrollTo(0, { immediate: true })
-    setIntro(true)
+    setVideo(true)
   }
 
   return (
     <LightboxProvider>
       <StickerProvider>
-      {intro && <Intro onDone={() => setIntro(false)} />}
+      {cover && <Cover onEnter={() => setCover(false)} />}
+      {video && <Intro onDone={() => setVideo(false)} />}
       <Cursor />
       <Nav onReplay={replay} />
       <main>

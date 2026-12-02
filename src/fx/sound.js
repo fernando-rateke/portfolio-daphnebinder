@@ -58,6 +58,15 @@ export const sound = {
   get on() {
     return on
   },
+  /** liga/desliga sem tocar nada (usado pela capa de entrada) */
+  set(v) {
+    on = !!v
+    try {
+      localStorage.setItem('sound', on ? 'on' : 'off')
+    } catch {}
+    if (on) ac()
+    listeners.forEach((l) => l(on))
+  },
   toggle() {
     on = !on
     try {
@@ -81,6 +90,18 @@ export const sound = {
   land: () => {
     tone({ type: 'sine', from: 160, to: 60, dur: 0.25, vol: 0.35 })
     tone({ type: 'triangle', from: 240, to: 640, dur: 0.3, vol: 0.08, delay: 0.06 })
+  },
+  /** acorde suave e quentinho (entrada do site) */
+  hello: () => {
+    ;[523.25, 659.25, 783.99, 987.77].forEach((f, i) =>
+      tone({ type: 'sine', from: f, to: f * 0.998, dur: 2.2, vol: 0.06, delay: i * 0.07 }),
+    )
+    tone({ type: 'triangle', from: 1567.98, to: 1560, dur: 1.2, vol: 0.035, delay: 0.35 })
+  },
+  /** "hm?" — o Totoro percebendo que você chegou */
+  hm: () => {
+    tone({ type: 'sine', from: 330, to: 392, dur: 0.18, vol: 0.12 })
+    tone({ type: 'sine', from: 392, to: 523, dur: 0.22, vol: 0.12, delay: 0.2 })
   },
   roar: () => {
     tone({ type: 'sawtooth', from: 90, to: 70, dur: 0.9, vol: 0.12 })

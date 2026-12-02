@@ -45,7 +45,9 @@ export default function Hero() {
         <Totoro body="rgba(122, 63, 116, 0.065)" className="hero__ghost-totoro" />
       </Badge>
       {/* onde o selo 3D fica (a cena lê este retângulo) */}
-      <div className="hero__stage" aria-hidden="true" />
+      <div className="hero__stage" aria-hidden="true">
+        <span className="hero__hint">psiu… clique no selo ✦</span>
+      </div>
       <div className="hero__content">
         <p className="eyebrow" data-hero>Portfólio · 2015 — {new Date().getFullYear()}</p>
         {/* o título vira letras 3D infladas; o texto continua aqui para leitores de tela */}

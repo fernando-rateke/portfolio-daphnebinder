@@ -15,7 +15,8 @@ import { sound } from '../fx/sound.js'
 const LINES = ['Daphne', 'Binder']
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function HoloTitle({ api, getRects, start, material }) {
+/** @param instant  letras já no lugar (sem a queda de entrada) */
+export default function HoloTitle({ api, getRects, start, material, instant = false }) {
   const font = useLoader(FontLoader, '/fonts/baloo2-800.typeface.json')
   const meshes = useRef([])
 
@@ -150,9 +151,9 @@ export default function HoloTitle({ api, getRects, start, material }) {
       if (!m) continue
       // entrada: as letras caem do alto, uma a uma, e quicam
       if (!l.entered) {
-        if (rm || S.t > l.delay) {
+        if (rm || instant || S.t > l.delay) {
           l.entered = true
-          if (!rm) {
+          if (!rm && !instant) {
             l.off.set(0, 4.5 * s, 1.8 * s)
             l.vel.set(0, -2 * s, 0)
             l.rotV.set(4, 0, (Math.random() - 0.5) * 6)
