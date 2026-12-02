@@ -92,8 +92,11 @@ export default function App() {
 
       gsap.utils.toArray('[data-split]').forEach((el) => {
         const words = splitWords(el)
+        el.classList.remove('is-split-done')
         gsap.from(words, {
-          yPercent: 115,
+          // terminada a entrada, a máscara sai: nada de acento ou sombra cortados
+          onComplete: () => el.classList.add('is-split-done'),
+          yPercent: 145,
           rotate: 4,
           duration: 1,
           ease: 'expo.out',
