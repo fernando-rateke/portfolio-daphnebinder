@@ -1953,3 +1953,75 @@ html:not(.is-locked) .hero__hint {
     transform: translateY(-5px);
   }
 }
+
+/* ---------- mídia kit como revista ---------- */
+.kitview {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: radial-gradient(80% 70% at 50% 45%, rgba(243, 155, 233, 0.18), transparent 70%), rgba(16, 15, 18, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--pink);
+  animation: fadeIn 0.4s;
+}
+.kitview__top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 22px var(--gutter);
+}
+.kitview__top span {
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+}
+.kitview__top strong {
+  font-size: 1.6rem;
+}
+.kitview__close {
+  margin-left: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--pink);
+  background: transparent;
+  color: var(--pink);
+  font-size: 1.6rem;
+}
+.kitview__stage {
+  position: relative;
+}
+.kitview__canvas {
+  position: absolute;
+  inset: 0;
+}
+.kitview__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border: 0;
+  background: transparent;
+}
+.kitview__half--prev {
+  left: 0;
+}
+.kitview__half--next {
+  right: 0;
+}
+.kitview__bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0 28px;
+  font-weight: 700;
+}
+.kitview__bottom .round:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
