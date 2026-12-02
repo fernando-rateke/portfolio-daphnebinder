@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Intro from './components/Intro.jsx'
-import Cover from './components/Cover.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -16,27 +15,21 @@ import UIUX from './components/UIUX.jsx'
 import Contact from './components/Contact.jsx'
 import Cursor from './components/Cursor.jsx'
 import { LightboxProvider } from './components/Lightbox.jsx'
-import { startInkTrail } from './fx/ink.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Capa de entrada (com/sem som): uma vez por sessão. ?nointro pula; ?cover força. */
-function shouldShowCover() {
+function shouldPlayIntro() {
+  if (reducedMotion()) return false
   const q = new URLSearchParams(location.search)
-  if (q.has('cover')) return true
+  if (q.has('intro')) return true
   if (q.has('nointro')) return false
   try {
-    return !sessionStorage.getItem('entered')
+    return !sessionStorage.getItem('intro-seen')
   } catch {
     return true
   }
-}
-
-const THREE_smooth = (a, b, x) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
-  return t * t * (3 - 2 * t)
 }
 
 /** Divide o texto de [data-split] em palavras para animar. */
@@ -50,13 +43,7 @@ function splitWords(el) {
 }
 
 export default function App() {
-  const [cover, setCover] = useState(shouldShowCover)
-  // o vídeo antigo da intro continua no botão ▶ da navegação (e em /?intro)
-  const [video, setVideo] = useState(() => new URLSearchParams(location.search).has('intro'))
-  const intro = cover || video
-
-  // rastro de tinta rosa atrás do cursor
-  useEffect(() => startInkTrail(), [])
+  const [intro, setIntro] = useState(shouldPlayIntro)
 
   // Smooth scroll (Lenis) + ScrollTrigger
   useEffect(() => {
@@ -88,8 +75,8 @@ export default function App() {
       const rm = reducedMotion()
 
       // entrada do hero
-      // entrada calma: só um respiro, o Totoro é quem "recebe" a visita
-      gsap.from('[data-hero]', { y: 16, opacity: 0, duration: 1.4, ease: 'power2.out', stagger: 0.12, delay: 0.5 })
+      gsap.from('[data-hero]', { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.1, delay: 0.15 })
+      gsap.from('.hero__title span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.1 })
 
       if (rm) return
 
@@ -137,32 +124,6 @@ export default function App() {
           { xPercent: -4 },
           { xPercent: 4, ease: 'none', scrollTrigger: { trigger: el, scrub: true } },
         )
-      })
-
-      // selo como portal: o cartão se abre num círculo que cresce, com o anel do selo na borda
-      gsap.utils.toArray('.portal').forEach((wrap) => {
-        const card = wrap.querySelector('[data-portal]')
-        const ring = wrap.querySelector('.portal__ring')
-        const set = (p) => {
-          const w = card.offsetWidth
-          const h = card.offsetHeight
-          const max = Math.hypot(w, h) / 2 + 40
-          const e = p * p * (3 - 2 * p)
-          const r = 60 + (max - 60) * e
-          card.style.clipPath = `circle(${r}px at 50% 50%)`
-          const k = (2 * r + 46) / 200
-          ring.style.transform = `translate(-50%, -50%) scale(${k}) rotate(${p * 220}deg)`
-          ring.style.opacity = String(1 - THREE_smooth(0.72, 1, p))
-        }
-        set(0)
-        ScrollTrigger.create({
-          trigger: wrap,
-          start: 'top 92%',
-          end: 'top 18%',
-          scrub: 0.6,
-          onUpdate: (st) => set(st.progress),
-          onRefresh: (st) => set(st.progress),
-        })
       })
 
       // parallax da imagem da Manu
@@ -223,13 +184,12 @@ export default function App() {
   const replay = () => {
     window.scrollTo(0, 0)
     window.__lenis?.scrollTo(0, { immediate: true })
-    setVideo(true)
+    setIntro(true)
   }
 
   return (
     <LightboxProvider>
-      {cover && <Cover onEnter={() => setCover(false)} />}
-      {video && <Intro onDone={() => setVideo(false)} />}
+      {intro && <Intro onDone={() => setIntro(false)} />}
       <Cursor />
       <Nav onReplay={replay} />
       <main>

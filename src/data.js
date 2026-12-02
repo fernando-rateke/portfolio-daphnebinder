@@ -35,7 +35,7 @@ const w = (name) => `/work/${name}.webp`
 export const twitch = {
   title: 'Twitch Graphics',
   years: '2015 — Atual',
-  text: 'Overlays, telas de “offline” e “começando”, painéis, emotes e alertas para streamers. Mais de 50 clientes desde 2015.',
+  text: 'Overlays, telas de “offline” e “começando”, painéis, emotes e alertas para streamers.',
   items: [
     { src: w('twitch-01'), title: 'Aranho' },
     { src: w('twitch-02'), title: 'BelaBM' },
@@ -79,13 +79,12 @@ export const mediaKits = {
   title: 'Mídia Kits',
   text: 'Mídia kits para criadores de conteúdo e marcas: números, audiência e personalidade, organizados para fechar parcerias.',
   items: [
-    // `pop`: recorte (fundo removido) que "sai" do card ao passar o mouse
-    { name: 'Boi Selvagem', images: [w('midia-01')], pop: '/work/cutouts/midia-01.webp' },
-    { name: 'Hunt3ss', images: [w('midia-02'), w('midia-03'), w('midia-04')], pop: '/work/cutouts/midia-02.webp' },
+    { name: 'Boi Selvagem', images: [w('midia-01')] },
+    { name: 'Hunt3ss', images: [w('midia-02'), w('midia-03'), w('midia-04')] },
     { name: 'Itoka', images: [w('midia-05')] },
-    { name: 'Nordlys', images: [w('midia-06')], pop: '/work/cutouts/midia-06.webp' },
+    { name: 'Nordlys', images: [w('midia-06')] },
     { name: 'Orochinho', images: [w('midia-07')] },
-    { name: 'Tom Toledo', images: [w('midia-08'), w('midia-09'), w('midia-10')], pop: '/work/cutouts/midia-08.webp' },
+    { name: 'Tom Toledo', images: [w('midia-08'), w('midia-09'), w('midia-10')] },
   ],
 }
 
@@ -94,8 +93,6 @@ export const manu = {
   years: '2021 — 2023',
   role: 'Social media & assessoria',
   cover: w('manu-cover'),
-  // posts recortados da colagem (para o mural em espiral)
-  posts: Array.from({ length: 17 }, (_, i) => `/work/manu-posts/post-${String(i + 1).padStart(2, '0')}.webp`),
   logos: w('manu-logos'),
   intro: 'Além da produção de posts diária, dentre minhas responsabilidades como assessora também estavam:',
   list: [

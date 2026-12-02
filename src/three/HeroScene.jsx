@@ -1,5 +1,4 @@
 import { useMemo, useRef } from 'react'
-import { sound } from '../fx/sound.js'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Float, RoundedBox, ContactShadows } from '@react-three/drei'
 import * as THREE from 'three'
@@ -58,9 +57,6 @@ function Shapes({ mobile }) {
 
 export default function HeroScene() {
   const rig = useRef()
-  // depois da capa: o Totoro percebe a visita e dá um tchauzinho, sem sair do lugar
-  const ctrl = useRef({ wave: 0, happy: 0 })
-  const hello = useRef({ t: 0, done: false, played: false })
   const { viewport, size } = useThree()
   const mobile = size.width < 820
 
@@ -73,24 +69,7 @@ export default function HeroScene() {
   const scale = Math.min(1, (columnW * 0.9) / 5.8, (halfH * 2 * 0.86) / 4.6)
   const cy = mobile ? 0 : -0.1
 
-  useFrame((state, dt) => {
-    const hi = hello.current
-    if (!document.documentElement.classList.contains('is-locked') && !hi.done) {
-      hi.t += Math.min(dt, 1 / 30)
-      if (hi.t > 0.9 && !hi.played) {
-        hi.played = true
-        sound.hm()
-        setTimeout(() => sound.hello(), 450)
-      }
-      const k = Math.min(1, dt * 5)
-      ctrl.current.wave += ((hi.t > 1.1 && hi.t < 3 ? 1 : 0) - ctrl.current.wave) * k
-      ctrl.current.happy += ((hi.t > 0.9 && hi.t < 1.5 ? 1 : 0) - ctrl.current.happy) * k
-      if (hi.t > 3.4) {
-        hi.done = true
-        ctrl.current.wave = 0
-        ctrl.current.happy = 0
-      }
-    }
+  useFrame((state) => {
     if (!rig.current) return
     const h = window.innerHeight || 1
     const p = Math.min(1.2, window.scrollY / h)
@@ -109,7 +88,7 @@ export default function HeroScene() {
             <TotoroBadge radius={1.95} position={[0, 0.2, -1.1]} totoro={false} spin={false} tiltAmount={0.35} />
           </Float>
           <Float speed={1.6} rotationIntensity={0.1} floatIntensity={0.45} floatingRange={[-0.06, 0.06]}>
-            <Totoro3D position={[0, -0.3, 0.2]} scale={0.92} ctrl={ctrl} />
+            <Totoro3D position={[0, -0.3, 0.2]} scale={0.92} />
           </Float>
           <ContactShadows position={[0, -1.72, 0]} opacity={0.4} scale={6} blur={2.4} far={3} color="#7a3f74" />
           <Shapes mobile={mobile} />

@@ -69,7 +69,7 @@ function drawCircleText(ctx, text, cx, cy, r, size, color) {
   ctx.restore()
 }
 
-function makeFace({ bg, text, belly, body, ring }, [shape, detail], withTotoro = true, hollow = false) {
+function makeFace({ bg, text, belly, body, ring }, [shape, detail], withTotoro = true) {
   const S = 1024
   const c = document.createElement('canvas')
   c.width = c.height = S
@@ -84,14 +84,6 @@ function makeFace({ bg, text, belly, body, ring }, [shape, detail], withTotoro =
   ctx.stroke()
   drawCircleText(ctx, BADGE_TEXT, S / 2, S / 2, S * 0.42, 62, text)
   if (withTotoro) drawTotoro(ctx, shape, detail, S / 2, S / 2 + 6, S * 0.5, belly, body)
-  // "janela": fura o centro do selo (dentro do aro interno)
-  if (hollow) {
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.beginPath()
-    ctx.arc(S / 2, S / 2, S * 0.355, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.globalCompositeOperation = 'source-over'
-  }
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 8
@@ -106,8 +98,7 @@ const BACK = { bg: '#f3cef0', text: '#1a1a1a', belly: '#f8dcf5', body: '#1f1e24'
  * @param follow inclina na direção do ponteiro
  * @param spin   faz um giro completo de tempos em tempos
  */
-/** @param hollow  centro vazado (vira uma janela; o conteúdo vem em `children`) */
-export default function TotoroBadge({ radius = 1.75, thickness = 0.24, getT, follow = true, spin = true, totoro = true, tiltAmount = 1, hollow = false, rimMaterial, children, ...props }) {
+export default function TotoroBadge({ radius = 1.75, thickness = 0.24, getT, follow = true, spin = true, totoro = true, tiltAmount = 1, ...props }) {
   const tilt = useRef()
   const flip = useRef()
   const front = useRef()
@@ -126,11 +117,7 @@ export default function TotoroBadge({ radius = 1.75, thickness = 0.24, getT, fol
     let alive = true
     loadAssets().then(([shape, detail]) => {
       if (!alive) return
-      mats.face.map = makeFace(FRONT, [shape, detail], totoro, hollow)
-      if (hollow) {
-        mats.face.transparent = true
-        mats.face.alphaTest = 0.5
-      }
+      mats.face.map = makeFace(FRONT, [shape, detail], totoro)
       mats.faceBack.map = makeFace(BACK, [shape, detail])
       mats.face.needsUpdate = mats.faceBack.needsUpdate = true
       window.__badgeReady = true
@@ -138,7 +125,7 @@ export default function TotoroBadge({ radius = 1.75, thickness = 0.24, getT, fol
     return () => {
       alive = false
     }
-  }, [mats, totoro, hollow])
+  }, [mats, totoro])
 
   useFrame((state, dt) => {
     const t = getT ? getT(state) : state.clock.elapsedTime
@@ -171,10 +158,9 @@ export default function TotoroBadge({ radius = 1.75, thickness = 0.24, getT, fol
           <mesh ref={back} position={[0, 0, -h]} rotation={[0, Math.PI, 0]} material={mats.faceBack}>
             <circleGeometry args={[radius, 96]} />
           </mesh>
-          <mesh material={rimMaterial ?? mats.rim}>
+          <mesh material={mats.rim}>
             <torusGeometry args={[radius, h, 24, 128]} />
           </mesh>
-          {children}
         </group>
       </group>
     </group>
