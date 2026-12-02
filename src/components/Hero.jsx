@@ -59,10 +59,10 @@ export default function Hero() {
           Designer gráfica e de interfaces. Twitch graphics, identidade visual, mídia kits, social media e UI/UX.
         </p>
         <div className="hero__actions" data-hero>
-          <a href="#trabalhos" className="btn btn--dark" onClick={(e) => (e.preventDefault(), scrollTo('#trabalhos'))}>
+          <a href="#trabalhos" className="btn btn--dark" onClick={(e) => (e.preventDefault(), scrollTo('#trabalhos', e))}>
             Ver trabalhos
           </a>
-          <a href="#contato" className="btn btn--ghost" onClick={(e) => (e.preventDefault(), scrollTo('#contato'))}>
+          <a href="#contato" className="btn btn--ghost" onClick={(e) => (e.preventDefault(), scrollTo('#contato', e))}>
             Contato
           </a>
         </div>

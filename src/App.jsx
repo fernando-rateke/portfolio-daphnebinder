@@ -17,6 +17,7 @@ import Contact from './components/Contact.jsx'
 import Cursor from './components/Cursor.jsx'
 import { LightboxProvider } from './components/Lightbox.jsx'
 import { StickerProvider } from './components/Stickers.jsx'
+import { startInkTrail } from './fx/ink.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,6 +35,11 @@ function shouldShowCover() {
   }
 }
 
+const THREE_smooth = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return t * t * (3 - 2 * t)
+}
+
 /** Divide o texto de [data-split] em palavras para animar. */
 function splitWords(el) {
   if (el.dataset.splitDone) return el.querySelectorAll('.w > span')
@@ -49,6 +55,9 @@ export default function App() {
   // o vídeo antigo da intro continua no botão ▶ da navegação (e em /?intro)
   const [video, setVideo] = useState(() => new URLSearchParams(location.search).has('intro'))
   const intro = cover || video
+
+  // rastro de tinta rosa atrás do cursor
+  useEffect(() => startInkTrail(), [])
 
   // Smooth scroll (Lenis) + ScrollTrigger
   useEffect(() => {
@@ -129,6 +138,32 @@ export default function App() {
           { xPercent: -4 },
           { xPercent: 4, ease: 'none', scrollTrigger: { trigger: el, scrub: true } },
         )
+      })
+
+      // selo como portal: o cartão se abre num círculo que cresce, com o anel do selo na borda
+      gsap.utils.toArray('.portal').forEach((wrap) => {
+        const card = wrap.querySelector('[data-portal]')
+        const ring = wrap.querySelector('.portal__ring')
+        const set = (p) => {
+          const w = card.offsetWidth
+          const h = card.offsetHeight
+          const max = Math.hypot(w, h) / 2 + 40
+          const e = p * p * (3 - 2 * p)
+          const r = 60 + (max - 60) * e
+          card.style.clipPath = `circle(${r}px at 50% 50%)`
+          const k = (2 * r + 46) / 200
+          ring.style.transform = `translate(-50%, -50%) scale(${k}) rotate(${p * 220}deg)`
+          ring.style.opacity = String(1 - THREE_smooth(0.72, 1, p))
+        }
+        set(0)
+        ScrollTrigger.create({
+          trigger: wrap,
+          start: 'top 92%',
+          end: 'top 18%',
+          scrub: 0.6,
+          onUpdate: (st) => set(st.progress),
+          onRefresh: (st) => set(st.progress),
+        })
       })
 
       // parallax da imagem da Manu

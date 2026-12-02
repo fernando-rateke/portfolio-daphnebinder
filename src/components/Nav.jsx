@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { sound } from '../fx/sound.js'
+import { inkWipe } from '../fx/ink.js'
 
 const links = [
   ['#sobre', 'Sobre'],
@@ -8,11 +9,18 @@ const links = [
   ['#contato', 'Contato'],
 ]
 
-export const scrollTo = (hash) => {
+export const scrollTo = (hash, e) => {
   const el = document.querySelector(hash)
   if (!el) return
-  if (window.__lenis) window.__lenis.scrollTo(el, { offset: 0, duration: 1.4 })
-  else el.scrollIntoView({ behavior: 'smooth' })
+  // a tinta cobre a tela, a página pula para a seção por baixo e a tinta escorre
+  inkWipe(
+    () => {
+      const y = el.getBoundingClientRect().top + window.scrollY
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true })
+      else window.scrollTo(0, y)
+    },
+    e ? { x: e.clientX, y: e.clientY } : null,
+  )
 }
 
 function SoundToggle() {
@@ -35,12 +43,12 @@ function SoundToggle() {
 export default function Nav({ onReplay }) {
   return (
     <header className="nav">
-      <a href="#top" className="nav__logo" onClick={(e) => (e.preventDefault(), scrollTo('#top'))}>
+      <a href="#top" className="nav__logo" onClick={(e) => (e.preventDefault(), scrollTo('#top', e))}>
         Daphne<b>Binder</b>
       </a>
       <nav aria-label="Seções">
         {links.map(([h, l]) => (
-          <a key={h} href={h} className={h === '#contato' ? 'nav__cta' : ''} onClick={(e) => (e.preventDefault(), scrollTo(h))}>
+          <a key={h} href={h} className={h === '#contato' ? 'nav__cta' : ''} onClick={(e) => (e.preventDefault(), scrollTo(h, e))}>
             {l}
           </a>
         ))}
