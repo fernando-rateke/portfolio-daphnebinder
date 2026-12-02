@@ -74,11 +74,27 @@ export default function EmoteRain() {
     }
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('pointerdown', down, { passive: true })
+    // "Seguir" na live: uma rajada de emotes cai de novo
+    const burst = () => {
+      const W = gl.domElement.clientWidth
+      bodies.forEach((b, i) => {
+        if (i % 2) return
+        b.alive = true
+        b.x = W * (0.1 + Math.random() * 0.8)
+        b.y = -b.r - Math.random() * 400
+        b.vx = (Math.random() - 0.5) * 200
+        b.vy = 300 + Math.random() * 300
+        b.va = (Math.random() - 0.5) * 8
+      })
+      st.current.started = true
+    }
+    window.addEventListener('emote-burst', burst)
     return () => {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)
+      window.removeEventListener('emote-burst', burst)
     }
-  }, [gl])
+  }, [gl, bodies])
 
   useFrame((state, dtRaw) => {
     const W = size.width

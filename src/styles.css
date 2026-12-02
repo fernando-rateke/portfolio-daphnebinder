@@ -1718,3 +1718,238 @@ html:not(.is-locked) .hero__hint {
     opacity: 1;
   }
 }
+
+/* ---------- twitch como live ---------- */
+.live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  margin-top: 36px;
+  position: relative;
+  z-index: 3;
+}
+.live__player {
+  position: relative;
+  border-radius: 26px;
+  border: 1.5px solid var(--line);
+  background: linear-gradient(180deg, #141318, #1c1b21);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(243, 155, 233, 0.35);
+}
+.live__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.live__badge {
+  background: #ff3b5c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 0.35em 0.7em 0.2em;
+  border-radius: 6px;
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+@keyframes livePulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 59, 92, 0);
+  }
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.6);
+  }
+}
+.live__channel {
+  color: var(--pink);
+}
+.live__title {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live__viewers {
+  margin-left: auto;
+  color: #ff8fa3;
+  font-weight: 700;
+}
+.live .twitch__carousel {
+  position: relative;
+  height: clamp(380px, 56vh, 600px);
+}
+.live .twitch__controls {
+  justify-content: center;
+  padding: 10px 18px 16px;
+  border-top: 1.5px solid var(--line);
+}
+.live__follow {
+  position: absolute;
+  right: 18px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7em 1.2em 0.55em;
+  font-weight: 800;
+  background: var(--pink-3);
+  color: var(--ink);
+  transition: transform 0.3s var(--ease), background 0.3s;
+}
+.live__follow:hover {
+  transform: scale(1.05);
+}
+.live__follow.is-on {
+  background: var(--ink-3);
+  color: var(--pink);
+}
+.live__chat {
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  border: 1.5px solid var(--line);
+  background: #17161b;
+  overflow: hidden;
+  max-height: calc(clamp(380px, 56vh, 600px) + 150px);
+}
+.live__chat header {
+  padding: 14px 18px;
+  font-weight: 800;
+  color: var(--pink);
+  border-bottom: 1.5px solid var(--line);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+.live__msgs {
+  list-style: none;
+  margin: 0;
+  padding: 12px 18px;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #e8dfe6;
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+.live__msgs li {
+  animation: chatIn 0.35s var(--ease);
+  line-height: 1.35;
+}
+.live__msgs li.is-me {
+  background: rgba(243, 206, 240, 0.1);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+@keyframes chatIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.live__form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1.5px solid var(--line);
+}
+.live__form input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--paper);
+  background: #222127;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6em 0.8em 0.45em;
+}
+.live__form input:focus {
+  outline: none;
+  border-color: var(--pink-3);
+}
+.live__form button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--pink-3);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 0 14px;
+}
+/* alertas */
+.alerts {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  display: grid;
+  gap: 10px;
+}
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--pink);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 10px 22px 10px 12px;
+  box-shadow: 5px 6px 0 var(--ink);
+  animation: alertIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), alertOut 0.5s ease-in 3.6s forwards;
+  white-space: nowrap;
+}
+.alert--hearts {
+  background: var(--lilac);
+}
+.alert__totoro {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--paper);
+  animation: hop 0.8s ease-in-out infinite;
+}
+.alert__totoro .totoro {
+  height: 40px;
+}
+.alert__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.alert__text small {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.alert__text strong {
+  font-size: 1.5rem;
+}
+.alert__spark {
+  font-size: 1.4rem;
+  animation: spin 3s linear infinite;
+}
+@keyframes alertIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.6) rotate(-6deg);
+  }
+}
+@keyframes alertOut {
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.85);
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
