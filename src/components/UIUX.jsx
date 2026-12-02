@@ -5,6 +5,7 @@ import TitleCard from './TitleCard.jsx'
 import Tilt from './Tilt.jsx'
 import { useLightbox } from './Lightbox.jsx'
 import { uiux } from '../data.js'
+import { linkProps } from '../router.js'
 
 const PhonesScene = lazy(() => import('../three/PhonesScene.jsx'))
 
@@ -21,8 +22,8 @@ export default function UIUX() {
     : [{ src: p.image, title: `${p.name} — ${p.kind}` }]
 
   return (
-    <section className="uiux" id="uiux">
-      <TitleCard index="05" title={uiux.title} years={uiux.years} />
+    <section className="uiux" id="uiux" data-guide="uiux">
+      <TitleCard index="05" title={uiux.title} years={uiux.years} variant="pill" />
       <div className="uiux__stage section">
         <div className="wrap uiux__grid">
           <div className="uiux__text">
@@ -44,9 +45,14 @@ export default function UIUX() {
               <span className="uiux__kind">{p.kind}</span>
               <h3>{p.name}</h3>
               <p>{p.text}</p>
-              <button className="btn btn--dark" onClick={() => open(gallery, 0)}>
-                Ver telas
-              </button>
+              <div className="uiux__actions">
+                <a className="btn btn--dark" {...linkProps(`/projeto/${p.id}`)}>
+                  Estudo de caso <span aria-hidden="true">→</span>
+                </a>
+                <button className="btn btn--ghost" onClick={() => open(gallery, 0)}>
+                  Ver telas
+                </button>
+              </div>
             </div>
           </div>
           <div className="uiux__visual">

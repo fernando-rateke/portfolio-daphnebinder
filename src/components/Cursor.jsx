@@ -12,8 +12,10 @@ export default function Cursor() {
       x = e.clientX
       y = e.clientY
       const t = e.target.closest?.('a, button, [data-cursor]')
-      ring.current?.classList.toggle('is-hover', !!t)
-      const label = t?.getAttribute?.('data-cursor') || ''
+      // sobre o Totoro 3D (detectado pelo palco WebGL)
+      const guide = document.documentElement.classList.contains('over-guide')
+      ring.current?.classList.toggle('is-hover', !!t || guide)
+      const label = guide ? 'oi!' : t?.getAttribute?.('data-cursor') || ''
       if (ring.current) ring.current.dataset.label = label
     }
     const loop = () => {

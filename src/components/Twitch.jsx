@@ -3,6 +3,8 @@ import LazyCanvas from './LazyCanvas.jsx'
 import TitleCard from './TitleCard.jsx'
 import { useLightbox } from './Lightbox.jsx'
 import { twitch, contact } from '../data.js'
+import { linkProps } from '../router.js'
+import { Sparkle } from './Deco.jsx'
 
 const CarouselScene = lazy(() => import('../three/CarouselScene.jsx'))
 
@@ -38,8 +40,8 @@ export default function Twitch() {
   }
 
   return (
-    <section className="twitch" id="trabalhos">
-      <TitleCard index="01" title={twitch.title} years={twitch.years} />
+    <section className="twitch" id="trabalhos" data-guide="twitch">
+      <TitleCard index="01" title={twitch.title} years={twitch.years} variant="marquee" />
       <div className="twitch__stage dark">
         <div className="wrap twitch__head">
           <p className="twitch__text" data-reveal>{twitch.text}</p>
@@ -67,10 +69,16 @@ export default function Twitch() {
             <strong>{twitch.items[idx].title}</strong>
           </div>
           <button className="round" aria-label="Próximo board" onClick={() => nudge(1)}>→</button>
+          <span className="twitch__spot" data-guide-spot aria-hidden="true" />
         </div>
         <p className="wrap twitch__more" data-reveal>
-          Mais trabalhos em{' '}
+          <a className="btn btn--pink" {...linkProps('/projeto/twitch-graphics')}>
+            Ver projeto completo <span aria-hidden="true">→</span>
+          </a>
+          <span className="twitch__or">
+            <Sparkle className="twitch__or-spark" /> mais em{' '}
           <a href={contact.behance} target="_blank" rel="noreferrer">behance.net/daphnebinder</a>
+          </span>
         </p>
       </div>
     </section>
