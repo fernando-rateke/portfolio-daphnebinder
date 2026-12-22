@@ -53,7 +53,7 @@ export const identity = {
     {
       name: 'iHeal',
       year: '2023',
-      logo: w('iheal-logo'),
+      logo: w('iheal-logo-oficial'),
       accent: '#1fb89a',
       text: [
         'É um aplicativo mobile desenvolvido para auxiliar no controle e aplicação de medicações.',
@@ -64,7 +64,7 @@ export const identity = {
     {
       name: 'Artificers',
       year: '2021',
-      logo: w('artificers-logo'),
+      logo: w('artificers-logo-oficial'),
       accent: '#c9c9c9',
       text: [
         'Empresa nacional focada no desenvolvimento de arquivos para impressão 3D de modelos para campanhas de RPG.',
@@ -94,10 +94,17 @@ export const manu = {
   role: 'Social media & assessoria',
   cover: w('manu-cover'),
   logos: w('manu-logos'),
+  // logos separados (grade 2 × 2 abaixo da lista)
+  logoList: [
+    { src: '/work/manu-logos/escola.webp', alt: 'Escola do Legislativo — Câmara Municipal de Florianópolis' },
+    { src: '/work/manu-logos/floripa5g.webp', alt: 'Floripa 5G' },
+    { src: '/work/manu-logos/frente.webp', alt: 'Frente Parlamentar de Desenvolvimento Econômico' },
+    { src: '/work/manu-logos/m.webp', alt: 'Manu Vieira' },
+  ],
   intro: 'Além da produção de posts diária, dentre minhas responsabilidades como assessora também estavam:',
   list: [
     'Edição de vídeos',
-    'Fotografia e gravação',
+    'Captação de fotos e vídeos',
     'Produção de materiais impressos',
     'Elaboração de IDVs para diferentes projetos',
     'SEO',

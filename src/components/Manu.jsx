@@ -31,7 +31,13 @@ export default function Manu() {
                 </li>
               ))}
             </ol>
-            <img className="manu__logos" src={manu.logos} alt="Escola do Legislativo, Floripa 5G, Frente Parlamentar de Desenvolvimento Econômico" loading="lazy" data-reveal />
+            <ul className="manu__logos" data-reveal>
+              {manu.logoList.map((l) => (
+                <li key={l.src}>
+                  <img src={l.src} alt={l.alt} loading="lazy" />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
